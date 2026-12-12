@@ -1,0 +1,54 @@
+name: MirrorX
+options:
+  bundleIdPrefix: com.mirrorx
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_BITCODE: "NO"
+
+targets:
+  MirrorX:
+    type: application
+    platform: iOS
+    sources:
+      - path: MirrorX
+      - path: Shared
+    info:
+      path: MirrorX/Info.plist
+    entitlements:
+      path: MirrorX/MirrorX.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mirrorx.app
+        PRODUCT_NAME: MirrorX
+        INFOPLIST_FILE: MirrorX/Info.plist
+        CODE_SIGN_ENTITLEMENTS: MirrorX/MirrorX.entitlements
+        GENERATE_INFOPLIST_FILE: "NO"
+    dependencies:
+      - target: MirrorXBroadcast
+        embed: true
+
+  MirrorXBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: MirrorXBroadcast
+      - path: Shared
+    info:
+      path: MirrorXBroadcast/Info.plist
+    entitlements:
+      path: MirrorXBroadcast/MirrorXBroadcast.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mirrorx.app.broadcast
+        PRODUCT_NAME: MirrorXBroadcast
+        INFOPLIST_FILE: MirrorXBroadcast/Info.plist
+        CODE_SIGN_ENTITLEMENTS: MirrorXBroadcast/MirrorXBroadcast.entitlements
+        GENERATE_INFOPLIST_FILE: "NO"
+        APPLICATION_EXTENSION_API_ONLY: "YES"
